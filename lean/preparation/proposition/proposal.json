@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ such that $\\gcd(2^n-1,3^n-1)=1$?",
+      "id": "en-statement",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is $H(n)=3$ true for infinitely many positive integers $n$?",
+      "id": "en-threshold",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $H(n)$ be the least integer $\\ell$ for which there is an integer $k$ with $2\\le k<\\ell$ and $\\gcd(k^n-1,\\ell^n-1)=1$.",
+      "id": "en-definition",
+      "lean_fragment": "Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent ranges over the integers $n\\ge 1$.",
+      "id": "en-domain",
+      "lean_fragment": "n : ℕ | 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个正整数 $n$ 满足 $\\gcd(2^n-1,3^n-1)=1$？",
+      "id": "zh-statement",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，是否有无穷多个正整数 $n$ 满足 $H(n)=3$？",
+      "id": "zh-threshold",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n$，令 $H(n)$ 为使某个整数 $k$ 满足 $2\\le k<\\ell$ 且 $\\gcd(k^n-1,\\ell^n-1)=1$ 的最小整数 $\\ell$。",
+      "id": "zh-definition",
+      "lean_fragment": "Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "指数取整数 $n\\ge 1$。",
+      "id": "zh-domain",
+      "lean_fragment": "n : ℕ | 0 < n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3afa377fbcf7149bde6aef538fa63445b0c3d09e",
+  "reading": {
+    "en": {
+      "contribution": "The entry gives the complete question in English and Chinese and expresses it as the infinitude of a single set of positive exponents in Lean.",
+      "credit": "Paul Erdős posed the fixed-base conjecture in 1974. Nir Ailon and Zéev Rudnick later posed a general conjecture containing this case. Formal Conjectures records the threshold equivalence and computes the first ten values of H.",
+      "motivation": "Erdős asked how small the first pair of coprime shifted powers can be. Threshold three singles out the smallest permitted pair and asks how often it works.",
+      "statement": "Are there infinitely many positive integers $n$ such that $\\gcd(2^n-1,3^n-1)=1$? Equivalently, is $H(n)=3$ true for infinitely many positive integers $n$?",
+      "title": "Erdős’s conjecture on infinitely many coprime shifted powers of two and three"
+    },
+    "zh": {
+      "contribution": "本条目给出完整的中英题面，并用一个闭合 Lean 命题表达满足互素条件的正整数指数集合是否无穷。",
+      "credit": "Paul Erdős 于 1974 年提出该猜想。Nir Ailon 和 Zéev Rudnick 后来提出包含这一特例的一般猜想。Formal Conjectures 给出阈值三的等价引理，并计算阈值的前十个值。",
+      "motivation": "Erdős 用最小阈值衡量何时能找到一对互素的幂减一。本题问最小的容许底数对二和三是否在无穷多个指数上互素。",
+      "statement": "是否有无穷多个正整数 $n$ 满足 $\\gcd(2^n-1,3^n-1)=1$？等价地，是否有无穷多个正整数 $n$ 满足 $H(n)=3$？",
+      "title": "埃尔德什关于二和三的幂减一无穷次互素的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-155345-12BE-ErdosCoprimePowersOfTwoAndThreeMinusOneInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "n=0 被排除。n=1 的固定两项为一和二，且 H(1)=3。E770 对 h 的严格下界改变单个指数的阈值记法。",
+    "correspondence": {
+      "conclusion": "命题断言满足对应互素条件的指数集合无穷。正反两种验证方向均能回答原文的真假问题。",
+      "correspondence": "双语稿逐句给出互素与 H(n)=3 的相同无穷性问题。Lean 用已消去阈值定义的互素形式表达。",
+      "definitions": "H 取至少一对的最小较大底数。下确界因候选非空而取得。阈值三将候选对唯一确定为 (2,3)。",
+      "hypotheses": "指数是正整数，底数是固定的二和三。自然数运算在这个指数域上给出原文的整数差值。",
+      "reviewer": "site-review-0n5fA2Z_bbX3sdZ8VzToZJ3s8DSDSeDiGuMa_U2UQfc",
+      "scope": "精确范围是阈值三单独子问。原刊 h 的整体阈值与之在 n≥2 等价，其余密度和增长问题各有独立量词。",
+      "source_statement": "Paul Erdős 原刊 § II 印本第 200 页第 4 段，Probably 起首的判断是二和三的幂减一互素是否发生无穷多次。"
+    },
+    "dependencies": "Target.lean 导入 Mathlib。数学对应由原刊定义、固定版 E820 的 H_spec 与 H_eq_three_iff，以及 E770 的 h 定义提供对照。",
+    "domains": "n 属于 ℕ 且 0<n。自然数的幂减一与正整数差一致。H 的候选底数虽在书面称整数，但 2≤k<ℓ 已保证二者为自然数。",
+    "nonvacuity": "n=1 见证冻结集合非空。H 对 n≥2 有候选 ℓ=2^n−1，配 k=2 即可，因而下确界总能在正指数域取到。",
+    "preparer": "site-publication-3afa377fbcf7149bde6aef538fa63445b0c3d09e",
+    "reviewer": "site-review-0n5fA2Z_bbX3sdZ8VzToZJ3s8DSDSeDiGuMa_U2UQfc",
+    "source_sha256": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3",
+    "target_digest": "36a6bfa5cff86a3f0c7730f311f5afff8ec2e3cfb5c691434ac45caeee47c86f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section II, printed p. 200, paragraph 4, the sentence beginning “Probably”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture in print. Nir Ailon and Zéev Rudnick later included the same pair of bases in their general integer conjecture. Formal Conjectures gives the equivalence with the pair threshold being three and computes its first ten values.",
+    "revision": "3afa377fbcf7149bde6aef538fa63445b0c3d09e",
+    "sha256": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3"
+  },
+  "source_digest": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3",
+  "sources": {
+    "README.md": {
+      "sha256": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Infinite {n : ℕ | 0 < n ∧ Nat.Coprime (2 ^ n - 1) (3 ^ n - 1)}\n)\n",
+    "state": "preparing",
+    "target_digest": "36a6bfa5cff86a3f0c7730f311f5afff8ec2e3cfb5c691434ac45caeee47c86f"
+  },
+  "target_id": "proposition"
+}
