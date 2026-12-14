@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时两项都为零，且 0 < n 为假。n=1 时两项分别为一和二，属于集合。",
+      "clause": "en-statement",
+      "conclusion": "冻结命题断言满足互素条件的集合无穷。肯定或否定这个断言分别给出原问的两个回答方向。",
+      "definitions": "Nat.Coprime 表示自然数最大公因数等于一。两个实参依次是二的 n 次幂减一与三的 n 次幂减一。",
+      "dependencies": "冻结表达式从 Mathlib 取得自然数幂、减法、互素和集合的无穷性概念。阅读核对无需导入 E820。",
+      "hypotheses": "集合谓词要求 0 < n。底数固定为二和三，两项的幂均使用集合中同一个 n。",
+      "nonvacuity": "n=1 给出实际见证。n=4 时两项为 15 和 80，最大公因数为 5，故谓词也确实排除一些指数。",
+      "quantifiers": "Set.Infinite 作用于满足谓词的全体自然数指数，表达存在无穷多个互异的正整数指数。",
+      "scope_and_credit": "Paul Erdős 于 1974 年在 § II 印本第 200 页第 4 段提出此固定底数问题。Ailon 和 Rudnick 的后续猜想包含该特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时 (2,3) 给出 H(1)=3。E820 在 n=0 时的空集下确界为零，冻结稿只量化正指数。",
+      "clause": "en-threshold",
+      "conclusion": "H(n)=3 当且仅当底数二与三的两项互素。在正整数指数域上这给出两个无穷性断言的双向等价。",
+      "definitions": "H(n) 是存在一对移位幂互素的最小较大底数。候选 ℓ=3 时下界与严格次序唯一确定 k=2。",
+      "dependencies": "E820 固定文件第 47–48、62–95 行分别给出候选集、极小值可达性及 H_eq_three_iff。冻结目标展开阈值三的特例。",
+      "hypotheses": "底数条件为 2 ≤ k < ℓ，保证每个候选 ℓ 至少为三。对正整数 n 候选集非空并达到最小值。",
+      "nonvacuity": "n=1 用 ℓ=3 作候选。n≥2 时取 ℓ=2^n−1、k=2，因 ℓ^n−1 与 ℓ 互素而可行。",
+      "quantifiers": "对每个正整数 n 先比较 H(n)=3 与互素谓词，再对相同的指数集合取无穷性。",
+      "scope_and_credit": "原刊同一句并列 H(n)=h(n)=3 无穷次。E820 给出成对阈值的点态等价，E770 的整体阈值仅在此无穷性问题上对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 直接取 k=2、ℓ=3。n=0 时所有移位幂为零，对应 E820 的空候选集。",
+      "clause": "en-definition",
+      "conclusion": "候选集在自然数中有最小值，且下确界由候选取得。阈值三的检查由 (2,3) 的互素性给出。",
+      "definitions": "H 衡量一对底数。冻结片段是在可使 H 等于三的唯一可能底数对 (2,3) 上应用通用互素条件。",
+      "dependencies": "原刊第 200 页定义 H。E820 固定版用 sInf 表示候选集的下确界，H_spec 用 Nat.sInf_mem 得到实际候选。",
+      "hypotheses": "2 ≤ k < ℓ 刻画相关的正底数，排除会使移位幂退化的底数零和一，并令所有候选 ℓ≥3。",
+      "nonvacuity": "n≥2 取 ℓ=2^n−1≥3。若 d 同时整除 ℓ 与 ℓ^n−1，则 d 整除一，因而取 k=2 即可。",
+      "quantifiers": "每个给定的正整数 n 先在较大底数 ℓ 中取最小值。某个 k 使对应两项互素即可使该 ℓ 成为候选。",
+      "scope_and_credit": "保留 Erdős 成对阈值的含义。第 199 页的 h 取整个初段的最大公因数，第 200 页的 H₁ 固定底数二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零由不等式排除。最小容许指数一被保留，且此时自然数减法结果分别为一和二。",
+      "clause": "en-domain",
+      "conclusion": "冻结集合恰在正整数指数上计算相同的互素谓词。其无穷性与原句的正整数读法一致。",
+      "definitions": "自然数 ℕ 包含零。0 < n 在自然数中恰等价于 n ≥ 1，匹配双语稿中的下界。",
+      "dependencies": "正整数的自然数表示和移位幂计算由 Mathlib 的自然数运算支持。冻结式将 0 < n 写进集合谓词。",
+      "hypotheses": "本句约束指数为正整数。对底数二、三，两个正幂均至少为二，减一给出通常的整数差。",
+      "nonvacuity": "n=1 属于正整数域且两个移位幂互素。闭合目标无需指定或假设任何固定指数。",
+      "quantifiers": "指数 n 是集合推导式的绑定变量。正整数由自然数和严格正性条件共同刻画。",
+      "scope_and_credit": "明确正指数沿用原刊 § II 的语境。E820 在自然数中声明无穷性，零不满足其阈值三条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时两项都为零，且 0 < n 为假。n=1 时两项分别为一和二，属于集合。",
+      "clause": "zh-statement",
+      "conclusion": "冻结命题断言满足互素条件的集合无穷。肯定或否定这个断言分别给出原问的两个回答方向。",
+      "definitions": "Nat.Coprime 表示自然数最大公因数等于一。两个实参依次是二的 n 次幂减一与三的 n 次幂减一。",
+      "dependencies": "冻结表达式从 Mathlib 取得自然数幂、减法、互素和集合的无穷性概念。阅读核对无需导入 E820。",
+      "hypotheses": "集合谓词要求 0 < n。底数固定为二和三，两项的幂均使用集合中同一个 n。",
+      "nonvacuity": "n=1 给出实际见证。n=4 时两项为 15 和 80，最大公因数为 5，故谓词也确实排除一些指数。",
+      "quantifiers": "Set.Infinite 作用于满足谓词的全体自然数指数，表达存在无穷多个互异的正整数指数。",
+      "scope_and_credit": "Paul Erdős 于 1974 年在 § II 印本第 200 页第 4 段提出此固定底数问题。Ailon 和 Rudnick 的后续猜想包含该特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时 (2,3) 给出 H(1)=3。E820 在 n=0 时的空集下确界为零，冻结稿只量化正指数。",
+      "clause": "zh-threshold",
+      "conclusion": "H(n)=3 当且仅当底数二与三的两项互素。在正整数指数域上这给出两个无穷性断言的双向等价。",
+      "definitions": "H(n) 是存在一对移位幂互素的最小较大底数。候选 ℓ=3 时下界与严格次序唯一确定 k=2。",
+      "dependencies": "E820 固定文件第 47–48、62–95 行分别给出候选集、极小值可达性及 H_eq_three_iff。冻结目标展开阈值三的特例。",
+      "hypotheses": "底数条件为 2 ≤ k < ℓ，保证每个候选 ℓ 至少为三。对正整数 n 候选集非空并达到最小值。",
+      "nonvacuity": "n=1 用 ℓ=3 作候选。n≥2 时取 ℓ=2^n−1、k=2，因 ℓ^n−1 与 ℓ 互素而可行。",
+      "quantifiers": "对每个正整数 n 先比较 H(n)=3 与互素谓词，再对相同的指数集合取无穷性。",
+      "scope_and_credit": "原刊同一句并列 H(n)=h(n)=3 无穷次。E820 给出成对阈值的点态等价，E770 的整体阈值仅在此无穷性问题上对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 直接取 k=2、ℓ=3。n=0 时所有移位幂为零，对应 E820 的空候选集。",
+      "clause": "zh-definition",
+      "conclusion": "候选集在自然数中有最小值，且下确界由候选取得。阈值三的检查由 (2,3) 的互素性给出。",
+      "definitions": "H 衡量一对底数。冻结片段是在可使 H 等于三的唯一可能底数对 (2,3) 上应用通用互素条件。",
+      "dependencies": "原刊第 200 页定义 H。E820 固定版用 sInf 表示候选集的下确界，H_spec 用 Nat.sInf_mem 得到实际候选。",
+      "hypotheses": "2 ≤ k < ℓ 刻画相关的正底数，排除会使移位幂退化的底数零和一，并令所有候选 ℓ≥3。",
+      "nonvacuity": "n≥2 取 ℓ=2^n−1≥3。若 d 同时整除 ℓ 与 ℓ^n−1，则 d 整除一，因而取 k=2 即可。",
+      "quantifiers": "每个给定的正整数 n 先在较大底数 ℓ 中取最小值。某个 k 使对应两项互素即可使该 ℓ 成为候选。",
+      "scope_and_credit": "保留 Erdős 成对阈值的含义。第 199 页的 h 取整个初段的最大公因数，第 200 页的 H₁ 固定底数二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零由不等式排除。最小容许指数一被保留，且此时自然数减法结果分别为一和二。",
+      "clause": "zh-domain",
+      "conclusion": "冻结集合恰在正整数指数上计算相同的互素谓词。其无穷性与原句的正整数读法一致。",
+      "definitions": "自然数 ℕ 包含零。0 < n 在自然数中恰等价于 n ≥ 1，匹配双语稿中的下界。",
+      "dependencies": "正整数的自然数表示和移位幂计算由 Mathlib 的自然数运算支持。冻结式将 0 < n 写进集合谓词。",
+      "hypotheses": "本句约束指数为正整数。对底数二、三，两个正幂均至少为二，减一给出通常的整数差。",
+      "nonvacuity": "n=1 属于正整数域且两个移位幂互素。闭合目标无需指定或假设任何固定指数。",
+      "quantifiers": "指数 n 是集合推导式的绑定变量。正整数由自然数和严格正性条件共同刻画。",
+      "scope_and_credit": "明确正指数沿用原刊 § II 的语境。E820 在自然数中声明无穷性，零不满足其阈值三条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "693f58aeb942d484ad91946819999994048fe37dbec33011d36605a5d0aee42b",
+  "repository": "lean4human/L4H-20261214-155345-12BE-ErdosCoprimePowersOfTwoAndThreeMinusOneInfinitelyOften",
+  "reviewer_operation": "site-review-0n5fA2Z_bbX3sdZ8VzToZJ3s8DSDSeDiGuMa_U2UQfc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 200 页第 4 段明确提出该固定底数无穷性猜想。候选三只有 (2,3)，成对阈值的改写双向成立。正指数、两个固定底数、互素条件和无穷性在同版双语稿及冻结 Lean 内都得到表达。肯定或否定冻结命题可以直接回答这个独立子问。管理详情中的相关引文给出原刊坐标、两个固定上游对照和后续一般猜想。",
+  "source_digest": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3",
+  "target_id": "proposition"
+}
