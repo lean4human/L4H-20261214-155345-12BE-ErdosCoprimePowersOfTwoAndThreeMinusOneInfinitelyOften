@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "36a6bfa5cff86a3f0c7730f311f5afff8ec2e3cfb5c691434ac45caeee47c86f",
-      "source": {
-        "revision": "3afa377fbcf7149bde6aef538fa63445b0c3d09e",
-        "path": "README.md",
-        "sha256": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section II, printed p. 200, paragraph 4, the sentence beginning “Probably”.",
-        "prior_credit": "Paul Erdős posed the conjecture in print. Nir Ailon and Zéev Rudnick later included the same pair of bases in their general integer conjecture. Formal Conjectures gives the equivalence with the pair threshold being three and computes its first ten values."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many positive integers $n$ such that $\\gcd(2^n-1,3^n-1)=1$? Equivalently, is $H(n)=3$ true for infinitely many positive integers $n$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于二和三的幂减一无穷次互素的猜想",
           "value": "同一形式化目标对应 Erdős 问题 820 与 770 共有的无穷性猜想，并明确指数取正整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 被排除。n=1 的固定两项为一和二，且 H(1)=3。E770 对 h 的严格下界改变单个指数的阈值记法。",
+        "correspondence": {
+          "conclusion": "命题断言满足对应互素条件的指数集合无穷。正反两种验证方向均能回答原文的真假问题。",
+          "correspondence": "双语稿逐句给出互素与 H(n)=3 的相同无穷性问题。Lean 用已消去阈值定义的互素形式表达。",
+          "definitions": "H 取至少一对的最小较大底数。下确界因候选非空而取得。阈值三将候选对唯一确定为 (2,3)。",
+          "hypotheses": "指数是正整数，底数是固定的二和三。自然数运算在这个指数域上给出原文的整数差值。",
+          "reviewer": "site-review-0n5fA2Z_bbX3sdZ8VzToZJ3s8DSDSeDiGuMa_U2UQfc",
+          "scope": "精确范围是阈值三单独子问。原刊 h 的整体阈值与之在 n≥2 等价，其余密度和增长问题各有独立量词。",
+          "source_statement": "Paul Erdős 原刊 § II 印本第 200 页第 4 段，Probably 起首的判断是二和三的幂减一互素是否发生无穷多次。"
+        },
+        "dependencies": "Target.lean 导入 Mathlib。数学对应由原刊定义、固定版 E820 的 H_spec 与 H_eq_three_iff，以及 E770 的 h 定义提供对照。",
+        "domains": "n 属于 ℕ 且 0<n。自然数的幂减一与正整数差一致。H 的候选底数虽在书面称整数，但 2≤k<ℓ 已保证二者为自然数。",
+        "evidence": {
+          "audit_sha256": "01c8308630246e22bb7285c877e24148aa1cd05d27cb29a33c4bf7c8793fb759",
+          "owner_pull_request": 1,
+          "proposal_sha256": "693f58aeb942d484ad91946819999994048fe37dbec33011d36605a5d0aee42b"
+        },
+        "nonvacuity": "n=1 见证冻结集合非空。H 对 n≥2 有候选 ℓ=2^n−1，配 k=2 即可，因而下确界总能在正指数域取到。",
+        "preparer": "site-publication-3afa377fbcf7149bde6aef538fa63445b0c3d09e",
+        "reviewer": "site-review-0n5fA2Z_bbX3sdZ8VzToZJ3s8DSDSeDiGuMa_U2UQfc",
+        "source_sha256": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3",
+        "target_digest": "36a6bfa5cff86a3f0c7730f311f5afff8ec2e3cfb5c691434ac45caeee47c86f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed p. 200, paragraph 4, the sentence beginning “Probably”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture in print. Nir Ailon and Zéev Rudnick later included the same pair of bases in their general integer conjecture. Formal Conjectures gives the equivalence with the pair threshold being three and computes its first ten values.",
+        "revision": "3afa377fbcf7149bde6aef538fa63445b0c3d09e",
+        "sha256": "1e73f5fa0fc55abdf3a50b7546c7444dfb895d288db284cadbe60e726b534cb3"
+      },
+      "state": "ready",
+      "target_digest": "36a6bfa5cff86a3f0c7730f311f5afff8ec2e3cfb5c691434ac45caeee47c86f"
     }
   }
 }
