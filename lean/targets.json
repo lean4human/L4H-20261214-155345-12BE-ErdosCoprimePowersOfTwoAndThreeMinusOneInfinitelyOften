@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-155345-12BE-ErdosCoprimePowersOfTwoAndThreeMinusOneInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "36a6bfa5cff86a3f0c7730f311f5afff8ec2e3cfb5c691434ac45caeee47c86f",
+      "source": {
+        "revision": "f0f7523ade064c5b17c20b14b742e6bfa416fa3c",
+        "path": "README.md",
+        "sha256": "c850e1e3d41fff18bee5f38a1e3383e802ef4d37151d29b7f9630e8acc67f0fe",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed p. 200, paragraph 4, the sentence beginning “Probably”.",
+        "prior_credit": "Paul Erdős posed the conjecture in print. Nir Ailon and Zéev Rudnick later included the same pair of bases in their general integer conjecture. Formal Conjectures gives the equivalence with the pair threshold being three and computes its first ten values."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ such that $\\gcd(2^n-1,3^n-1)=1$? Equivalently, is $H(n)=3$ true for infinitely many positive integers $n$?",
+          "title": "Erdős’s conjecture on infinitely many coprime shifted powers of two and three",
+          "value": "One formal target records the shared infinitude question in Erdős Problems 820 and 770 and fixes the positive exponent domain."
+        },
+        "zh": {
+          "statement": "是否有无穷多个正整数 $n$ 满足 $\\gcd(2^n-1,3^n-1)=1$？等价地，是否有无穷多个正整数 $n$ 满足 $H(n)=3$？",
+          "title": "埃尔德什关于二和三的幂减一无穷次互素的猜想",
+          "value": "同一形式化目标对应 Erdős 问题 820 与 770 共有的无穷性猜想，并明确指数取正整数。"
+        }
+      }
+    }
+  }
 }
